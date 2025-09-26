@@ -2,36 +2,36 @@
 
 /**
  * -------------------------------------------------------------------------
- * OauthIMAP plugin for GLPI
+ * oauthimap plugin for GLPI
  * -------------------------------------------------------------------------
  *
  * LICENSE
  *
- * This file is part of OauthIMAP.
+ * This file is part of oauthimap plugin.
  *
- * OauthIMAP is free software; you can redistribute it and/or modify
+ * This plugin is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
+ * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * OauthIMAP is distributed in the hope that it will be useful,
+ * This plugin is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with OauthIMAP. If not, see <http://www.gnu.org/licenses/>.
+ * along with this plugin. If not, see <https://www.gnu.org/licenses/>.
  * -------------------------------------------------------------------------
- * @copyright Copyright (C) 2020-2022 by OauthIMAP plugin team.
- * @license   GPLv2 https://www.gnu.org/licenses/gpl-2.0.html
- * @link      https://github.com/pluginsGLPI/oauthimap
+ * @copyright Copyright (C) 2020-2025 by Teclib'
+ * @license   GPLv3+ https://www.gnu.org/licenses/gpl-3.0.fr.html
+ * @link      https://services.glpi-network.com
  * -------------------------------------------------------------------------
  */
 
-define('PLUGIN_OAUTHIMAP_VERSION', '1.4.3');
+define('PLUGIN_OAUTHIMAP_VERSION', '1.4.4');
 
 // Minimal GLPI version, inclusive
-define('PLUGIN_OAUTHIMAP_MIN_GLPI', '10.0.7');
+define('PLUGIN_OAUTHIMAP_MIN_GLPI', '10.0.11');
 // Maximum GLPI version, exclusive
 define('PLUGIN_OAUTHIMAP_MAX_GLPI', '10.0.99');
 
@@ -41,6 +41,7 @@ use GlpiPlugin\Oauthimap\MailCollectorFeature;
 
 function plugin_init_oauthimap()
 {
+    /** @var array $PLUGIN_HOOKS */
     global $PLUGIN_HOOKS;
 
     $PLUGIN_HOOKS['csrf_compliant']['oauthimap'] = true;
@@ -54,7 +55,7 @@ function plugin_init_oauthimap()
             'config' => 'PluginOauthimapApplication',
         ];
 
-       // Secured fields that are encrypted
+        // Secured fields that are encrypted
         $PLUGIN_HOOKS['secured_fields']['oauthimap'] = [
             PluginOauthimapApplication::getTableField('client_secret'),
             PluginOauthimapAuthorization::getTableField('code'),
@@ -84,16 +85,24 @@ function plugin_init_oauthimap()
 function plugin_version_oauthimap()
 {
     return [
-        'name'           => __('Oauth IMAP', 'oauthimap'),
-        'version'        => PLUGIN_OAUTHIMAP_VERSION,
-        'author'         => '<a href="http://www.teclib.com">Teclib\'</a>',
-        'license'        => 'GPL v2+',
-        'homepage'       => 'http://www.teclib.com',
-        'requirements'   => [
+        'name'         => __('Oauth IMAP', 'oauthimap'),
+        'version'      => PLUGIN_OAUTHIMAP_VERSION,
+        'author'       => 'Teclib\'',
+        'license'      => 'GPL v3+',
+        'homepage'     => 'https://www.teclib-edition.com',
+        'requirements' => [
             'glpi' => [
                 'min' => PLUGIN_OAUTHIMAP_MIN_GLPI,
                 'max' => PLUGIN_OAUTHIMAP_MAX_GLPI,
-            ]
-        ]
+            ],
+            'php'    => [
+                'exts' => [
+                    'openssl'    => [
+                        'required'  => true,
+                        'function'  => 'openssl_x509_read',
+                    ],
+                ],
+            ],
+        ],
     ];
 }

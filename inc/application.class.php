@@ -2,29 +2,29 @@
 
 /**
  * -------------------------------------------------------------------------
- * OauthIMAP plugin for GLPI
+ * oauthimap plugin for GLPI
  * -------------------------------------------------------------------------
  *
  * LICENSE
  *
- * This file is part of OauthIMAP.
+ * This file is part of oauthimap plugin.
  *
- * OauthIMAP is free software; you can redistribute it and/or modify
+ * This plugin is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
+ * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * OauthIMAP is distributed in the hope that it will be useful,
+ * This plugin is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with OauthIMAP. If not, see <http://www.gnu.org/licenses/>.
+ * along with this plugin. If not, see <https://www.gnu.org/licenses/>.
  * -------------------------------------------------------------------------
- * @copyright Copyright (C) 2020-2022 by OauthIMAP plugin team.
- * @license   GPLv2 https://www.gnu.org/licenses/gpl-2.0.html
- * @link      https://github.com/pluginsGLPI/oauthimap
+ * @copyright Copyright (C) 2020-2025 by Teclib'
+ * @license   GPLv3+ https://www.gnu.org/licenses/gpl-3.0.fr.html
+ * @link      https://services.glpi-network.com
  * -------------------------------------------------------------------------
  */
 
@@ -36,7 +36,7 @@ use League\OAuth2\Client\Provider\AbstractProvider;
 
 class PluginOauthimapApplication extends CommonDropdown
 {
-    public static $rightname     = 'config';
+    public static $rightname = 'config';
 
     public static function getTypeName($nb = 0)
     {
@@ -45,7 +45,6 @@ class PluginOauthimapApplication extends CommonDropdown
 
     public static function getMenuContent()
     {
-
         $menu = [];
         if (Config::canUpdate()) {
             $menu['title'] = self::getMenuName();
@@ -55,6 +54,7 @@ class PluginOauthimapApplication extends CommonDropdown
         if (count($menu)) {
             return $menu;
         }
+
         return false;
     }
 
@@ -79,25 +79,25 @@ class PluginOauthimapApplication extends CommonDropdown
             [
                 'name'  => 'is_active',
                 'label' => __('Active'),
-                'type'  => 'bool'
+                'type'  => 'bool',
             ],
             [
-                'name'     => 'provider',
-                'label'    => __('Oauth provider', 'oauthimap'),
-                'type'     => 'oauth_provider',
-                'list'     => true,
+                'name'  => 'provider',
+                'label' => __('Oauth provider', 'oauthimap'),
+                'type'  => 'oauth_provider',
+                'list'  => true,
             ],
             [
-                'name'     => 'client_id',
-                'label'    => __('Client ID', 'oauthimap'),
-                'type'     => 'text',
-                'list'     => true,
+                'name'  => 'client_id',
+                'label' => __('Client ID', 'oauthimap'),
+                'type'  => 'text',
+                'list'  => true,
             ],
             [
-                'name'     => 'client_secret',
-                'label'    => __('Client secret', 'oauthimap'),
-                'type'     => 'secured_field',
-                'list'     => false,
+                'name'  => 'client_secret',
+                'label' => __('Client secret', 'oauthimap'),
+                'type'  => 'secured_field',
+                'list'  => false,
             ],
             [
                 'name'     => 'tenant_id',
@@ -114,28 +114,28 @@ class PluginOauthimapApplication extends CommonDropdown
         $tab = parent::rawSearchOptions();
 
         $tab[] = [
-            'id'                 => '5',
-            'table'              => $this->getTable(),
-            'field'              => 'provider',
-            'name'               => __('Oauth provider', 'oauthimap'),
-            'searchtype'         => ['equals', 'notequals'],
-            'datatype'           => 'specific',
+            'id'         => '5',
+            'table'      => $this->getTable(),
+            'field'      => 'provider',
+            'name'       => __('Oauth provider', 'oauthimap'),
+            'searchtype' => ['equals', 'notequals'],
+            'datatype'   => 'specific',
         ];
 
         $tab[] = [
-            'id'                 => '6',
-            'table'              => $this->getTable(),
-            'field'              => 'client_id',
-            'name'               => __('Client ID', 'oauthimap'),
-            'datatype'           => 'text',
+            'id'       => '6',
+            'table'    => $this->getTable(),
+            'field'    => 'client_id',
+            'name'     => __('Client ID', 'oauthimap'),
+            'datatype' => 'text',
         ];
 
         $tab[] = [
-            'id'                 => '7',
-            'table'              => $this->getTable(),
-            'field'              => 'tenant_id',
-            'name'               => __('Tenant ID', 'oauthimap'),
-            'datatype'           => 'text',
+            'id'       => '7',
+            'table'    => $this->getTable(),
+            'field'    => 'tenant_id',
+            'name'     => __('Tenant ID', 'oauthimap'),
+            'datatype' => 'text',
         ];
 
         return $tab;
@@ -143,7 +143,6 @@ class PluginOauthimapApplication extends CommonDropdown
 
     public function defineTabs($options = [])
     {
-
         $tabs = parent::defineTabs($options);
 
         $this->addStandardTab(MailCollectorFeature::class, $tabs, $options);
@@ -154,8 +153,7 @@ class PluginOauthimapApplication extends CommonDropdown
 
     public function displaySpecificTypeField($ID, $field = [], array $options = [])
     {
-
-        $rand = sprintf('oauthimap-application-%s', (int)$ID);
+        $rand = sprintf('oauthimap-application-%s', (int) $ID);
 
         $field_name  = $field['name'];
         $field_type  = $field['type'];
@@ -164,10 +162,10 @@ class PluginOauthimapApplication extends CommonDropdown
         switch ($field_type) {
             case 'oauth_provider':
                 $values = [];
-                $icons = [];
+                $icons  = [];
                 foreach (self::getSupportedProviders() as $provider_class) {
                     $values[$provider_class] = $provider_class::getName();
-                    $icons[$provider_class] = $provider_class::getIcon();
+                    $icons[$provider_class]  = $provider_class::getIcon();
                 }
                 Dropdown::showFromArray(
                     $field_name,
@@ -176,7 +174,7 @@ class PluginOauthimapApplication extends CommonDropdown
                         'display_emptychoice' => true,
                         'rand'                => $rand,
                         'value'               => $field_value,
-                    ]
+                    ],
                 );
 
                 echo '<a href="" target="_blank" class="help-link" title="' . __('Developer help for this provider', 'oauthimap') . '">';
@@ -184,7 +182,7 @@ class PluginOauthimapApplication extends CommonDropdown
                 echo '</a>';
 
                 $json_icons = json_encode($icons);
-                $js = <<<JAVASCRIPT
+                $js         = <<<JAVASCRIPT
                     $(function() {
                         var icons = $json_icons;
                         var displayOptionIcon = function(item) {
@@ -210,7 +208,7 @@ JAVASCRIPT;
                     [
                         'autocomplete' => 'off',
                         'value'        => Html::entities_deep((new GLPIKey())->decrypt($field_value)),
-                    ]
+                    ],
                 );
                 break;
             case 'additionnal_param':
@@ -219,7 +217,7 @@ JAVASCRIPT;
                     [
                         'data-provider' => $field['provider'],
                         'value'         => $field_value,
-                    ]
+                    ],
                 );
                 break;
             default:
@@ -229,7 +227,6 @@ JAVASCRIPT;
 
     public static function getSpecificValueToDisplay($field, $values, array $options = [])
     {
-
         if (!is_array($values)) {
             $values = [$field => $values];
         }
@@ -240,15 +237,15 @@ JAVASCRIPT;
                 if (in_array($value, self::getSupportedProviders())) {
                     return '<i class="fab fa-lg ' . $value::getIcon() . '"></i> ' . $value::getName();
                 }
+
                 return $value;
-            break;
         }
+
         return parent::getSpecificValueToDisplay($field, $values, $options);
     }
 
     public static function getSpecificValueToSelect($field, $name = '', $values = '', array $options = [])
     {
-
         if (!is_array($values)) {
             $values = [$field => $values];
         }
@@ -263,16 +260,17 @@ JAVASCRIPT;
                         $selected = $class;
                     }
                 }
+
                 return Dropdown::showFromArray(
                     $name,
                     $elements,
                     [
                         'display' => false,
                         'value'   => $selected,
-                    ]
+                    ],
                 );
-             break;
         }
+
         return parent::getSpecificValueToSelect($field, $name, $values, $options);
     }
 
@@ -289,7 +287,7 @@ JAVASCRIPT;
 
         $documentation_urls_json = json_encode(self::getProvidersDocumentationUrls());
 
-       // Display/hide additionnal params and update documentation link depending on selected provider
+        // Display/hide additionnal params and update documentation link depending on selected provider
         $additionnal_params_js = <<<JAVASCRIPT
             (function($) {
                 var documentation_urls = {$documentation_urls_json};
@@ -319,19 +317,20 @@ JAVASCRIPT;
 
         echo '<div class="form-field row col-12 col-sm-6 mb-2">';
         echo Html::scriptBlock($additionnal_params_js);
-        echo '<label class="col-form-label col-xxl-5 text-xxl-end" for="_callback_url_' . $rand  . '">';
+        echo '<label class="col-form-label col-xxl-5 text-xxl-end" for="_callback_url_' . $rand . '">';
         echo __('Callback url', 'oauthimap');
         echo ' <i class="fa fa-info pointer" title="' . __('copy it in the management console of provider', 'oauthimap') . '"></i>';
         echo '</label>';
         echo '<div class="col-xxl-7 field-container">';
-        echo '<div class="copy_to_clipboard_wrapper">';
+        echo '<div class="input-group flex-grow-1 copy_to_clipboard_wrapper">';
         echo Html::input(
             '',
             [
                 'value'    => self::getCallbackUrl(),
                 'readonly' => 'readonly',
-            ]
+            ],
         );
+        echo '<i class="input-group-text fa-lg pointer copy_to_clipboard_wrapper" role="button"></i>';
         echo '</div>';
         echo '</div>';
         echo '</div>';
@@ -342,6 +341,7 @@ JAVASCRIPT;
         if (!($input = $this->prepareInput($input))) {
             return false;
         }
+
         return parent::prepareInputForAdd($input);
     }
 
@@ -363,6 +363,7 @@ JAVASCRIPT;
         if (!($input = $this->prepareInput($input))) {
             return false;
         }
+
         return parent::prepareInputForUpdate($input);
     }
 
@@ -377,6 +378,7 @@ JAVASCRIPT;
     {
         if (array_key_exists('name', $input) && empty(trim($input['name']))) {
             Session::addMessageAfterRedirect(__('Name cannot be empty', 'oauthimap'), false, ERROR);
+
             return false;
         }
 
@@ -385,6 +387,7 @@ JAVASCRIPT;
             && !in_array($input['provider'], self::getSupportedProviders())
         ) {
             Session::addMessageAfterRedirect(__('Invalid provider', 'oauthimap'), false, ERROR);
+
             return false;
         }
 
@@ -412,13 +415,13 @@ JAVASCRIPT;
             $this->deleteChildrenAndRelationsFromDb(
                 [
                     PluginOauthimapAuthorization::class,
-                ]
+                ],
             );
         }
     }
 
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName
-    public function post_updateItem($history = 1)
+    public function post_updateItem($history = true)
     {
         if (in_array('is_active', $this->updates) && !$this->fields['is_active']) {
             MailCollectorFeature::postDeactivateApplication($this);
@@ -435,7 +438,6 @@ JAVASCRIPT;
      */
     public function redirectToAuthorizationUrl(?callable $callback_callable = null, array $callback_params = []): void
     {
-
         if (!$this->areCredentialsValid()) {
             throw new \RuntimeException('Invalid credentials.');
         }
@@ -443,7 +445,7 @@ JAVASCRIPT;
         $provider = $this->getProvider();
 
         $options = [
-            'scope' => self::getProviderScopes($this->fields['provider'])
+            'scope' => self::getProviderScopes($this->fields['provider']),
         ];
         switch ($this->fields['provider']) {
             case Azure::class:
@@ -456,7 +458,7 @@ JAVASCRIPT;
 
         $auth_url = $provider->getAuthorizationUrl($options);
 
-        $_SESSION['oauth2state'] = $provider->getState();
+        $_SESSION['oauth2state']               = $provider->getState();
         $_SESSION[$this->getForeignKeyField()] = $this->fields['id'];
 
         $_SESSION['plugin_oauthimap_callback_callable'] = $callback_callable;
@@ -499,8 +501,9 @@ JAVASCRIPT;
      *
      * @return AbstractProvider|ProviderInterface|null
      */
-    public function getProvider(): ?AbstractProvider
+    public function getProvider()
     {
+        /** @var array $CFG_GLPI */
         global $CFG_GLPI;
 
         if (!$this->areCredentialsValid()) {
@@ -526,14 +529,13 @@ JAVASCRIPT;
                     rawurlencode($CFG_GLPI['proxy_user']),
                     rawurlencode((new GLPIKey())->decrypt($CFG_GLPI['proxy_passwd'])),
                     $CFG_GLPI['proxy_name'],
-                    $CFG_GLPI['proxy_port']
+                    $CFG_GLPI['proxy_port'],
                 )
                 : sprintf(
                     '%s:%s',
                     $CFG_GLPI['proxy_name'],
-                    $CFG_GLPI['proxy_port']
+                    $CFG_GLPI['proxy_port'],
                 );
-            $params['verify'] = false;
         }
 
         // Specific parameters
@@ -577,6 +579,7 @@ JAVASCRIPT;
                 ];
                 break;
         }
+
         return $scopes;
     }
 
@@ -609,22 +612,21 @@ JAVASCRIPT;
         $this->deleteChildrenAndRelationsFromDb(
             [
                 PluginOauthimapAuthorization::class,
-            ]
+            ],
         );
     }
-
 
     /**
      * Install all necessary data for this class.
      */
     public static function install(Migration $migration)
     {
-
+        /** @var \DBmysql $DB */
         global $DB;
 
-        $default_charset = DBConnection::getDefaultCharset();
+        $default_charset   = DBConnection::getDefaultCharset();
         $default_collation = DBConnection::getDefaultCollation();
-        $default_key_sign = DBConnection::getDefaultPrimaryKeySignOption();
+        $default_key_sign  = DBConnection::getDefaultPrimaryKeySignOption();
 
         $table = self::getTable();
 
@@ -650,14 +652,14 @@ CREATE TABLE IF NOT EXISTS `$table` (
   KEY `date_mod` (`date_mod`)
 ) ENGINE=InnoDB DEFAULT CHARSET={$default_charset} COLLATE={$default_collation} ROW_FORMAT=DYNAMIC;
 SQL;
-            $DB->query($query) or die($DB->error());
+            $DB->doQuery($query);
         }
 
         // Add display preferences
         $migration->updateDisplayPrefs(
             [
                 'PluginOauthimapApplication' => [1, 5, 6, 7, 121, 19],
-            ]
+            ],
         );
     }
 
@@ -666,7 +668,6 @@ SQL;
      */
     public static function uninstall(Migration $migration)
     {
-
         $table = self::getTable();
         $migration->displayMessage("Uninstalling $table");
         $migration->dropTable($table);

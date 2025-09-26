@@ -2,29 +2,29 @@
 
 /**
  * -------------------------------------------------------------------------
- * OauthIMAP plugin for GLPI
+ * oauthimap plugin for GLPI
  * -------------------------------------------------------------------------
  *
  * LICENSE
  *
- * This file is part of OauthIMAP.
+ * This file is part of oauthimap plugin.
  *
- * OauthIMAP is free software; you can redistribute it and/or modify
+ * This plugin is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
+ * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * OauthIMAP is distributed in the hope that it will be useful,
+ * This plugin is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with OauthIMAP. If not, see <http://www.gnu.org/licenses/>.
+ * along with this plugin. If not, see <https://www.gnu.org/licenses/>.
  * -------------------------------------------------------------------------
- * @copyright Copyright (C) 2020-2022 by OauthIMAP plugin team.
- * @license   GPLv2 https://www.gnu.org/licenses/gpl-2.0.html
- * @link      https://github.com/pluginsGLPI/oauthimap
+ * @copyright Copyright (C) 2020-2025 by Teclib'
+ * @license   GPLv3+ https://www.gnu.org/licenses/gpl-3.0.fr.html
+ * @link      https://services.glpi-network.com
  * -------------------------------------------------------------------------
  */
 
@@ -41,7 +41,7 @@ class ImapOauthProtocol extends Imap implements ProtocolInterface
      *
      * @var string
      */
-    private const DIAGNOSTIC_PREFIX_SENT     = '>>> ';
+    private const DIAGNOSTIC_PREFIX_SENT = '>>> ';
 
     /**
      * Prefix to use when writing a received line in diagnostic log.
@@ -95,7 +95,7 @@ class ImapOauthProtocol extends Imap implements ProtocolInterface
     public function connect($host, $port = null, $ssl = false)
     {
         $transport = 'tcp';
-        $isTls = false;
+        $isTls     = false;
 
         if ($ssl) {
             $ssl = strtolower($ssl);
@@ -104,15 +104,16 @@ class ImapOauthProtocol extends Imap implements ProtocolInterface
         switch ($ssl) {
             case 'ssl':
                 $transport = 'ssl';
-                if (! $port) {
+                if (!$port) {
                     $port = 993;
                 }
                 break;
             case 'tls':
                 $isTls = true;
                 // break intentionally omitted
+                // no break
             default:
-                if (! $port) {
+                if (!$port) {
                     $port = 143;
                 }
         }
@@ -125,6 +126,7 @@ class ImapOauthProtocol extends Imap implements ProtocolInterface
 
         if ($isTls) {
             $result = $this->requestAndResponse('STARTTLS');
+            /** @phpstan-ignore-next-line  */
             $result = $result && stream_socket_enable_crypto($this->socket, true, $this->getCryptoMethod());
             if (!$result) {
                 throw new \Laminas\Mail\Protocol\Exception\RuntimeException('cannot enable TLS');
@@ -138,37 +140,35 @@ class ImapOauthProtocol extends Imap implements ProtocolInterface
 
         if ($token === null) {
             trigger_error('Unable to get access token', E_USER_WARNING);
-            return;
+
+            return false;
         }
 
         $this->sendRequest(
             'AUTHENTICATE',
             [
                 'XOAUTH2',
-                base64_encode("user={$user}\001auth=Bearer {$token}\001\001")
-            ]
+                base64_encode("user={$user}\001auth=Bearer {$token}\001\001"),
+            ],
         );
 
         while (true) {
             $response = '';
-            $isPlus = $this->readLine($response, '+', true);
+            $isPlus   = $this->readLine($response, '+', true);
             if ($isPlus) {
                 // Send empty client response.
                 $this->sendRequest('');
             } else {
                 if (
-                    preg_match('/^NO /i', $response) ||
-                    preg_match('/^BAD /i', $response)
+                    preg_match('/^NO /i', $response) || preg_match('/^BAD /i', $response)
                 ) {
                     return false;
                 }
-                if (preg_match("/^OK /i", $response)) {
+                if (preg_match('/^OK /i', $response)) {
                     return true;
                 }
             }
         }
-
-        return false;
     }
 
     /**
@@ -176,9 +176,9 @@ class ImapOauthProtocol extends Imap implements ProtocolInterface
      *
      * {@inheritDoc}
      */
-    public function sendRequest($command, $tokens = [], &$tag = null)
+    public function sendRequest($command, $tokens = [], &$tag = '')
     {
-        if (! $tag) {
+        if (!$tag) {
             ++$this->tagCount;
             $tag = 'TAG' . $this->tagCount;
         }

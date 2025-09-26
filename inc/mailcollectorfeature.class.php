@@ -2,29 +2,29 @@
 
 /**
  * -------------------------------------------------------------------------
- * OauthIMAP plugin for GLPI
+ * oauthimap plugin for GLPI
  * -------------------------------------------------------------------------
  *
  * LICENSE
  *
- * This file is part of OauthIMAP.
+ * This file is part of oauthimap plugin.
  *
- * OauthIMAP is free software; you can redistribute it and/or modify
+ * This plugin is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
+ * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * OauthIMAP is distributed in the hope that it will be useful,
+ * This plugin is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with OauthIMAP. If not, see <http://www.gnu.org/licenses/>.
+ * along with this plugin. If not, see <https://www.gnu.org/licenses/>.
  * -------------------------------------------------------------------------
- * @copyright Copyright (C) 2020-2022 by OauthIMAP plugin team.
- * @license   GPLv2 https://www.gnu.org/licenses/gpl-2.0.html
- * @link      https://github.com/pluginsGLPI/oauthimap
+ * @copyright Copyright (C) 2020-2025 by Teclib'
+ * @license   GPLv3+ https://www.gnu.org/licenses/gpl-3.0.fr.html
+ * @link      https://services.glpi-network.com
  * -------------------------------------------------------------------------
  */
 
@@ -45,20 +45,18 @@ class MailCollectorFeature
 {
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
-        switch ($item->getType()) {
-            case PluginOauthimapApplication::class:
-                $count = 0;
-                if ($_SESSION['glpishow_count_on_tabs']) {
-                    $collectors = MailCollectorFeature::getAssociatedMailCollectors(
-                        MailCollectorFeature::getMailProtocolTypeIdentifier($item->getID()),
-                        null,
-                        false
-                    );
-                    $count = count($collectors);
-                }
+        if ($item instanceof PluginOauthimapApplication) {
+            $count = 0;
+            if ($_SESSION['glpishow_count_on_tabs']) {
+                $collectors = MailCollectorFeature::getAssociatedMailCollectors(
+                    MailCollectorFeature::getMailProtocolTypeIdentifier($item->getID()),
+                    null,
+                    false,
+                );
+                $count = count($collectors);
+            }
 
-                return CommonGLPI::createTabEntry(MailCollector::getTypeName(Session::getPluralNumber()), $count);
-            break;
+            return CommonGLPI::createTabEntry(MailCollector::getTypeName(Session::getPluralNumber()), $count);
         }
 
         return '';
@@ -66,18 +64,16 @@ class MailCollectorFeature
 
     public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
     {
-        switch ($item->getType()) {
-            case PluginOauthimapApplication::class:
-                MailCollectorFeature::showMailCollectorsForApplication($item, $tabnum);
-                break;
+        if ($item instanceof PluginOauthimapApplication) {
+            MailCollectorFeature::showMailCollectorsForApplication($item);
         }
 
         return false;
     }
 
-   /**
-    * Get mail protocols specs as expected by 'mail_server_protocols' hook.
-    */
+    /**
+     * Get mail protocols specs as expected by 'mail_server_protocols' hook.
+     */
     public static function getMailProtocols()
     {
         $mail_protocols = [];
@@ -88,16 +84,17 @@ class MailCollectorFeature
                 'WHERE' => [
                     'is_active' => 1,
                 ],
-            ]
+            ],
         );
 
         foreach ($values as $value) {
-            $id = $value['id'];
+            $id             = $value['id'];
             $protocol_class = function () use ($id) {
                 return new ImapOauthProtocol($id);
             };
             $storage_class = function (array $params) use ($id) {
                 $params['application_id'] = $id;
+
                 return new ImapOauthStorage($params);
             };
             $mail_protocols[self::getMailProtocolTypeIdentifier($id)] = [
@@ -129,8 +126,7 @@ class MailCollectorFeature
      */
     public static function alterMailCollectorForm(): void
     {
-
-        $locator_id = 'plugin_oauthimap_locator_' . mt_rand();
+        $locator_id  = 'plugin_oauthimap_locator_' . mt_rand();
         $plugin_path = Plugin::getWebDir('oauthimap');
 
         echo '<span id="' . $locator_id . '" style="display:none;"></span>';
@@ -203,7 +199,7 @@ JAVASCRIPT;
      *
      * @param MailCollector $item
      *
-     * @return void
+     * @return boolean
      */
     public static function forceMailCollectorUpdate(MailCollector $item)
     {
@@ -270,7 +266,7 @@ JAVASCRIPT;
                 $authorization,
                 [
                     MailCollector::getForeignKeyField() => $item->getID(),
-                ]
+                ],
             );
         } else {
             // Create new authorization
@@ -278,7 +274,7 @@ JAVASCRIPT;
                 [self::class, 'updateMailCollectorOnAuthorizationCallback'],
                 [
                     MailCollector::getForeignKeyField() => $item->getID(),
-                ]
+                ],
             );
         }
     }
@@ -297,21 +293,23 @@ JAVASCRIPT;
         PluginOauthimapAuthorization $authorization,
         array $params = []
     ): void {
+        $mailcollector = new MailCollector();
+        $redirect      = $mailcollector->getSearchURL();
         if ($success) {
-           // Store authorized email into MailCollector
-            $mailcollector = new MailCollector();
+            // Store authorized email into MailCollector
             $mailcollector_id = $params[$mailcollector->getForeignKeyField()] ?? null;
             if ($mailcollector_id !== null && $mailcollector->getFromDB($mailcollector_id)) {
                 $mailcollector->update(
                     [
                         'id'    => $mailcollector_id,
                         'login' => $authorization->fields['email'],
-                    ]
+                    ],
                 );
+                $redirect = $mailcollector->getLinkURL();
             }
         }
 
-        Html::redirect($mailcollector->getLinkURL());
+        Html::redirect($redirect);
     }
 
     /**
@@ -324,7 +322,7 @@ JAVASCRIPT;
     public static function postDeactivateApplication(PluginOauthimapApplication $application): void
     {
         self::deactivateMailCollectors(
-            self::getMailProtocolTypeIdentifier($application->getID())
+            self::getMailProtocolTypeIdentifier($application->getID()),
         );
     }
 
@@ -340,7 +338,7 @@ JAVASCRIPT;
         $application_id = $authorization->fields[PluginOauthimapApplication::getForeignKeyField()];
         self::deactivateMailCollectors(
             self::getMailProtocolTypeIdentifier($application_id),
-            $authorization->fields['email']
+            $authorization->fields['email'],
         );
     }
 
@@ -356,22 +354,22 @@ JAVASCRIPT;
         if (in_array('email', $authorization->updates) && array_key_exists('email', $authorization->oldvalues)) {
             $collectors = self::getAssociatedMailCollectors(
                 self::getMailProtocolTypeIdentifier($authorization->fields[PluginOauthimapApplication::getForeignKeyField()]),
-                $authorization->oldvalues['email']
+                $authorization->oldvalues['email'],
             );
             foreach ($collectors as $row) {
-                 $mailcollector = new MailCollector();
-                 $mailcollector->update(
-                     [
-                         'id'    => $row['id'],
-                         'login' => $authorization->fields['email'],
-                     ]
-                 );
-                 Session::addMessageAfterRedirect(
-                     sprintf(
-                         __('Mail receiver "%s" has been updated.', 'oauthimap'),
-                         $mailcollector->getName()
-                     )
-                 );
+                $mailcollector = new MailCollector();
+                $mailcollector->update(
+                    [
+                        'id'    => $row['id'],
+                        'login' => $authorization->fields['email'],
+                    ],
+                );
+                Session::addMessageAfterRedirect(
+                    sprintf(
+                        __('Mail receiver "%s" has been updated.', 'oauthimap'),
+                        $mailcollector->getName(),
+                    ),
+                );
             }
         }
     }
@@ -394,13 +392,13 @@ JAVASCRIPT;
                 [
                     'id'        => $row['id'],
                     'is_active' => 0,
-                ]
+                ],
             );
             Session::addMessageAfterRedirect(
                 sprintf(
                     __('Mail receiver "%s" has been deactivated.', 'oauthimap'),
-                    $mailcollector->getName()
-                )
+                    $mailcollector->getName(),
+                ),
             );
         }
     }
@@ -412,11 +410,11 @@ JAVASCRIPT;
      * @param string $login
      * @param bool   $only_active
      *
-     * @return void
+     * @return array
      */
     private static function getAssociatedMailCollectors(
         string $protocol_type,
-        string $login = null,
+        ?string $login = null,
         bool $only_active = true
     ) {
         $criteria = [];
@@ -446,7 +444,6 @@ JAVASCRIPT;
         return $result;
     }
 
-
     /**
      * Display "mail collectors" tab of application page.
      *
@@ -459,7 +456,7 @@ JAVASCRIPT;
         $collectors = self::getAssociatedMailCollectors(
             self::getMailProtocolTypeIdentifier($application->getID()),
             null,
-            false
+            false,
         );
 
         echo '<table class="tab_cadre_fixehov">';

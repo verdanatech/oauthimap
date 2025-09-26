@@ -3,13 +3,12 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#: inc/authorization.class.php:281
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-08-08 08:55+0000\n"
+"POT-Creation-Date: 2024-10-02 01:19+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: front/authorization.callback.php:45
+#: front/authorization.callback.php:64
 #, php-format
 msgid "Authorization failed with error: %s"
 msgstr ""
@@ -48,7 +47,7 @@ msgstr ""
 msgid "Create an authorization"
 msgstr ""
 
-#: ajax/dropdownAuthorization.php:48
+#: ajax/dropdownAuthorization.php:49
 msgid "Create authorization for another user"
 msgstr ""
 
@@ -56,7 +55,7 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: inc/application.class.php:182
+#: inc/application.class.php:180
 msgid "Developer help for this provider"
 msgstr ""
 
@@ -64,17 +63,17 @@ msgstr ""
 msgid "Diagnose"
 msgstr ""
 
-#: inc/authorization.class.php:324
+#: inc/authorization.class.php:322
 msgid ""
 "Diagnostic log contains sensitive information, such as the access token."
 msgstr ""
 
-#: inc/authorization.class.php:117 inc/authorization.class.php:175
-#: inc/authorization.class.php:232
+#: inc/authorization.class.php:117 inc/authorization.class.php:174
+#: inc/authorization.class.php:230
 msgid "Email"
 msgstr ""
 
-#: inc/application.class.php:387
+#: inc/application.class.php:390
 msgid "Invalid provider"
 msgstr ""
 
@@ -86,12 +85,12 @@ msgstr ""
 msgid "Login"
 msgstr ""
 
-#: inc/mailcollectorfeature.class.php:401
+#: inc/mailcollectorfeature.class.php:402
 #, php-format
 msgid "Mail receiver \"%s\" has been deactivated."
 msgstr ""
 
-#: inc/mailcollectorfeature.class.php:371
+#: inc/mailcollectorfeature.class.php:372
 #, php-format
 msgid "Mail receiver \"%s\" has been updated."
 msgstr ""
@@ -100,7 +99,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: inc/application.class.php:379
+#: inc/application.class.php:381
 msgid "Name cannot be empty"
 msgstr ""
 
@@ -112,7 +111,7 @@ msgstr ""
 msgid "No authorizations."
 msgstr ""
 
-#: setup.php:89
+#: setup.php:88
 msgid "Oauth IMAP"
 msgstr ""
 
@@ -132,31 +131,27 @@ msgstr[1] ""
 msgid "Oauth provider"
 msgstr ""
 
-#: inc/authorization.class.php:311
+#: inc/authorization.class.php:309
 msgid "Refresh connection diagnostic"
 msgstr ""
 
-#: setup.php:106
-msgid "Run \"composer install --no-dev\" in the plugin directory."
-msgstr ""
-
-#: inc/authorization.class.php:282
+#: inc/authorization.class.php:280
 msgid "SSL"
 msgstr ""
 
-#: inc/authorization.class.php:283
+#: inc/authorization.class.php:281
 msgid "SSL + TLS"
 msgstr ""
 
-#: inc/authorization.class.php:275
+#: inc/authorization.class.php:273
 msgid "Security level"
 msgstr ""
 
-#: inc/authorization.class.php:247
+#: inc/authorization.class.php:245
 msgid "Server host"
 msgstr ""
 
-#: inc/authorization.class.php:258
+#: inc/authorization.class.php:256
 msgid "Server port"
 msgstr ""
 
@@ -164,23 +159,23 @@ msgstr ""
 msgid "Tenant ID"
 msgstr ""
 
-#: inc/authorization.class.php:292
+#: inc/authorization.class.php:290
 msgid "Timeout"
 msgstr ""
 
-#: front/authorization.callback.php:57
+#: front/authorization.callback.php:76
 msgid "Unable to get authorization code"
 msgstr ""
 
-#: front/authorization.callback.php:59
+#: front/authorization.callback.php:78
 msgid "Unable to save authorization code"
 msgstr ""
 
-#: front/authorization.callback.php:55
+#: front/authorization.callback.php:74
 msgid "Unable to verify authorization code"
 msgstr ""
 
-#: inc/authorization.class.php:343
+#: inc/authorization.class.php:341
 #, php-format
 msgid "Unexpected error: %s"
 msgstr ""
