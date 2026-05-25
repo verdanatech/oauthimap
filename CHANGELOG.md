@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.5.1] - 2026-05-12
+
+### Fixed
+
+- Hide the client secret field by rendering it as a password input
+
+## [1.5.0] - 2025-09-29
+
+## Fixed
+- Fix missing icon and fix escape HTML special chars
+
+## [1.5.0] - 2025-09-29
+
+### Added
+
+- GLPI 11 compatibility
+
 ## [1.4.4] - 2025-09-19
 
 ## Fix
