@@ -42,10 +42,9 @@ if (isset($_POST['id']) && isset($_POST['request_authorization'])) {
     $dropdown->redirectToAuthorizationUrl();
 } else {
     Html::requireJs('clipboard');
-
-    if (array_key_exists('client_secret', $_POST) && array_key_exists('client_secret', $_UPOST)) {
+    if (array_key_exists('client_secret', $_POST)) {
         // Client secret must not be altered.
-        $_POST['client_secret'] = $_UPOST['client_secret'];
+        $_POST['client_secret'] = $_POST['client_secret'];
     }
 
     include(GLPI_ROOT . '/front/dropdown.common.form.php');
