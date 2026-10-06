@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<psalm
+    runTaintAnalysis="true"
+    cacheDirectory="var/psalm"
+>
+    <projectFiles>
+        <directory name="ajax" />
+        <directory name="front" />
+        <directory name="inc" />
+        <directory name="tests" />
+        <file name="hook.php" />
+        <file name="setup.php" />
+    </projectFiles>
+</psalm>

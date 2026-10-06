@@ -1,0 +1,195 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Peter Rundqvist, 2025
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-24 03:32+0000\n"
+"PO-Revision-Date: 2020-10-15 13:49+0000\n"
+"Last-Translator: Peter Rundqvist, 2025\n"
+"Language-Team: Swedish (Sweden) (https://app.transifex.com/teclib/teams/28042/sv_SE/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv_SE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/application_form_extra.html.twig
+msgid "Callback url"
+msgstr "Callback-URL"
+
+#: front/authorization.process.php:43
+#, php-format
+msgid "Authorization failed with error: %s"
+msgstr "Auktorisering misslyckades. Felbeskrivning: %s"
+
+#: front/authorization.process.php:53
+msgid "Unable to verify authorization code"
+msgstr "Det gick inte att verifiera auktoriseringskoden"
+
+#: front/authorization.process.php:55
+msgid "Unable to get authorization code"
+msgstr "Det gick inte att hämta auktoriseringskoden"
+
+#: front/authorization.process.php:58
+msgid "Unable to save authorization code"
+msgstr "Det gick inte att spara auktoriseringskoden"
+
+#: inc/application.class.php:45 setup.php:102
+msgid "OAuth IMAP"
+msgid_plural "OAuth IMAP"
+msgstr[0] "OAuth IMAP"
+msgstr[1] "OAuth IMAP"
+
+#: inc/application.class.php:89 inc/application.class.php:123
+msgid "Oauth provider"
+msgstr "OAuth-leverantör"
+
+#: inc/application.class.php:95 inc/application.class.php:132
+msgid "Client ID"
+msgstr "Klient-ID"
+
+#: inc/application.class.php:101
+msgid "Client secret"
+msgstr "Klienthemlighet"
+
+#: inc/application.class.php:107 inc/application.class.php:140
+msgid "Tenant ID"
+msgstr "Tenant-ID"
+
+#: inc/application.class.php:184
+msgid "Developer help for this provider"
+msgstr "Hjälp för utvecklare för denna leverantör"
+
+#: inc/application.class.php:345
+msgid "Name cannot be empty"
+msgstr "Namnet får inte vara tomt"
+
+#: inc/application.class.php:354
+msgid "Invalid provider"
+msgstr "Ogiltig leverantör"
+
+#: inc/mailcollectorfeature.class.php:354
+#, php-format
+msgid "Mail receiver \"%s\" has been updated."
+msgstr "Ärendemottagaren \"%s\" uppdaterades."
+
+#: inc/mailcollectorfeature.class.php:382
+#, php-format
+msgid "Mail receiver \"%s\" has been deactivated."
+msgstr "Ärendemottagaren \"%s\" inaktiverades."
+
+#: inc/mailcollectorfeature.class.php:444
+msgid "No associated receivers."
+msgstr "Hittade inga mottagare."
+
+#: inc/mailcollectorfeature.class.php:447
+msgid "Name"
+msgstr "Namn"
+
+#: inc/mailcollectorfeature.class.php:448
+msgid "Connection string"
+msgstr "Anslutningssträng"
+
+#: inc/mailcollectorfeature.class.php:449
+msgid "Login"
+msgstr "Inloggning"
+
+#: inc/mailcollectorfeature.class.php:450
+msgid "Is active ?"
+msgstr "Aktiv?"
+
+#: inc/authorization.class.php:76
+msgid "Oauth authorization"
+msgid_plural "Oauth authorizations"
+msgstr[0] "OAuth-auktorisering"
+msgstr[1] "OAuth-auktoriseringar"
+
+#: inc/authorization.class.php:128
+msgid "Create an authorization"
+msgstr "Skapa auktorisation"
+
+#: inc/authorization.class.php:138
+msgid "No authorizations."
+msgstr "Inga auktorisationer."
+
+#: inc/authorization.class.php:142 inc/authorization.class.php:201
+#: inc/authorization.class.php:258
+msgid "Email"
+msgstr "E-post"
+
+#: inc/authorization.class.php:159
+msgid "Connection diagnostic"
+msgstr "Anslutningsdiagnostik"
+
+#: inc/authorization.class.php:164
+msgid "Diagnose"
+msgstr "Diagnostisera"
+
+#: inc/authorization.class.php:168
+msgid "Update"
+msgstr "Uppdatera"
+
+#: inc/authorization.class.php:176
+msgid "Delete"
+msgstr "Ta bort"
+
+#: inc/authorization.class.php:273
+msgid "Server host"
+msgstr "Värd"
+
+#: inc/authorization.class.php:285
+msgid "Server port"
+msgstr "Port"
+
+#: inc/authorization.class.php:303
+msgid "Security level"
+msgstr "Säkerhet"
+
+#: inc/authorization.class.php:310
+msgid "SSL"
+msgstr "SSL"
+
+#: inc/authorization.class.php:311
+msgid "SSL + TLS"
+msgstr "SSL + TLS"
+
+#: inc/authorization.class.php:321
+msgid "Timeout"
+msgstr "Timeout"
+
+#: inc/authorization.class.php:340
+msgid "Refresh connection diagnostic"
+msgstr "Uppdatera"
+
+#: inc/authorization.class.php:353
+msgid ""
+"Diagnostic log contains sensitive information, such as the access token."
+msgstr ""
+"Diagnostikloggen innehåller känslig information som till exempel "
+"åtkomsttoken."
+
+#: inc/authorization.class.php:374
+#, php-format
+msgid "Unexpected error: %s"
+msgstr "Oväntat fel: %s"
+
+#: inc/authorization.class.php:461
+#, php-format
+msgid "Unable to obtain access token from provider: %s"
+msgstr ""
+
+#: inc/authorization.class.php:473
+msgid "The authenticated account does not expose an email address"
+msgstr ""
+
+#: ajax/dropdownAuthorization.php:49
+msgid "Create authorization for another user"
+msgstr "Skapa auktorisering för en annan användare"
